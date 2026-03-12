@@ -1,5 +1,7 @@
-import { HttpException } from "./root";
+import { ErrorCode, HttpException } from "./root";
 
 export class BadRequestException extends HttpException {
-    constructor(message:string, errorCode:any, statusCode:number, errors:any)
+    constructor(message:string, errorCode:ErrorCode){
+    super(message, errorCode, 400, null);
+    }
 }

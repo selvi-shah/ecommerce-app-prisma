@@ -4,9 +4,9 @@ export class HttpException extends Error{
     message!: string;
     errorCode: any;
     statusCode!: number;
-    errors: any;
+    errors: ErrorCode;
 
-    constructor(message:string, errorCode:any, statusCode:number, errors:any){
+    constructor(message:string, errorCode:ErrorCode, statusCode:number, errors:any){
         super(message)
         this.message = message
         this.errorCode = errorCode
@@ -15,8 +15,11 @@ export class HttpException extends Error{
     }
 }
 
-export enum ErrorCodes {
+export enum ErrorCode {
     USER_NOT_FOUND = 404,
     USER_ALREADY_EXISTS = 409,
     INCORRECT_PASSWORD = 401,
+    UNPROCESSABLE_ENTITY = 1000,
+    INTERNAL_EXCEPTION = 500,
+    UNAUTHORIZED = 501
 }
